@@ -1,0 +1,24 @@
+<mat-card style="max-width: 500px; margin: 20px auto;">
+  <h2>Category Master</h2>
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Category Name</mat-label>
+    <input matInput [(ngModel)]="categoryName" />
+  </mat-form-field>
+
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="addCategory()"
+    style="margin-bottom: 15px;"
+  >
+    Add Category
+  </button>
+
+  <div *ngFor="let cat of categories" style="display:flex; justify-content:space-between; margin-bottom:8px;">
+    <span>{{ cat.category_name }}</span>
+    <button mat-button color="warn" (click)="deleteCategory(cat.category_id)">
+      Delete
+    </button>
+  </div>
+</mat-card>

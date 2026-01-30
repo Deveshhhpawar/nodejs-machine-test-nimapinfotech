@@ -1,0 +1,79 @@
+<mat-card>
+  <h2>Product Master</h2>
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Product Name</mat-label>
+<form #productForm="ngForm" (ngSubmit)="addProduct(productForm)">
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Product Name</mat-label>
+    <input
+      matInput
+      name="productName"
+      [(ngModel)]="productName"
+      required
+    />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Category</mat-label>
+    <mat-select
+      name="categoryId"
+      [(ngModel)]="categoryId"
+      required
+    >
+      <mat-option *ngFor="let cat of categories" [value]="cat.category_id">
+        {{ cat.category_name }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit">
+    Add Product
+  </button>
+</form>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Category</mat-label>
+    <mat-select [(ngModel)]="categoryId">
+      <mat-option *ngFor="let cat of categories" [value]="cat.category_id">
+        {{ cat.category_name }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" (click)="addProduct()">
+    Add Product
+  </button>
+
+  <table mat-table [dataSource]="products" class="mat-elevation-z8" style="width:100%; margin-top: 15px">
+
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef>ID</th>
+      <td mat-cell *matCellDef="let p">{{ p.product_id }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>Name</th>
+      <td mat-cell *matCellDef="let p">{{ p.product_name }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="category">
+      <th mat-header-cell *matHeaderCellDef>Category</th>
+      <td mat-cell *matCellDef="let p">{{ p.category_name }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['id','name','category']"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['id','name','category'];"></tr>
+  </table>
+
+  <div style="margin-top: 15px;">
+    <button mat-button (click)="prev()">Prev</button>
+    <button mat-button (click)="next()">Next</button>
+  </div>
+</mat-card>
+
+<!-- Optional loading text -->
+<p *ngIf="categories.length === 0" style="text-align:center">
+  Loading products...
+</p>
